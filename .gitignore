@@ -22,3 +22,11 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# iOS / Capacitor build artifacts (the ios/ Xcode project itself stays tracked)
+/ios/App/Pods
+/ios/App/App/public
+/ios/App/build
+/ios/DerivedData
+*.xcuserstate
+DerivedData/
