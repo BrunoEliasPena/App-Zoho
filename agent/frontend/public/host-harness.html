@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <title>Host Harness — Zenatta Agent</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 0; display: flex; height: 100vh; }
+      #panel { width: 320px; padding: 16px; border-right: 1px solid #ddd; }
+      #frame { flex: 1; border: 0; }
+      label { display: block; margin: 8px 0 2px; font-size: 13px; }
+      input { width: 100%; padding: 6px; box-sizing: border-box; }
+      button { margin-top: 12px; padding: 8px 12px; }
+    </style>
+  </head>
+  <body>
+    <!--
+      Local test harness simulating the third-party course platform. It embeds
+      the chat in an iframe and pushes the current module/class via postMessage,
+      mimicking a student navigating between videos.
+      Serve the built/dev frontend and open this page from the same dev server.
+    -->
+    <div id="panel">
+      <h3>Host Harness</h3>
+      <label>courseSlug</label><input id="courseSlug" value="zenatta-dev" />
+      <label>moduleSlug</label><input id="moduleSlug" value="modulo-2" />
+      <label>classSlug</label><input id="classSlug" value="aula-3" />
+      <label>videoRef</label><input id="videoRef" value="vimeo:2001" />
+      <button id="push">Enviar contexto (postMessage)</button>
+    </div>
+    <iframe id="frame" src="/?courseSlug=zenatta-dev&moduleSlug=modulo-1&classSlug=aula-1"></iframe>
+
+    <script>
+      const frame = document.getElementById('frame');
+      document.getElementById('push').addEventListener('click', () => {
+        frame.contentWindow.postMessage(
+          {
+            type: 'ZENATTA_CONTEXT',
+            payload: {
+              courseSlug: document.getElementById('courseSlug').value,
+              moduleSlug: document.getElementById('moduleSlug').value,
+              classSlug: document.getElementById('classSlug').value,
+              videoRef: document.getElementById('videoRef').value,
+            },
+          },
+          '*'
+        );
+      });
+    </script>
+  </body>
+</html>

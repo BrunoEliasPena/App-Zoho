@@ -1,0 +1,18 @@
+{
+  "name": "zenatta-agent-ingestion",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Data-ingestion pipeline for the Zenatta Zoho Learning Agent",
+  "type": "commonjs",
+  "scripts": {
+    "ingest": "node src/ingest.js",
+    "ingest:reset": "node src/ingest.js --reset"
+  },
+  "dependencies": {
+    "csv-parse": "^5.5.6",
+    "dotenv": "^16.4.5",
+    "gray-matter": "^4.0.3",
+    "pdf-parse": "^1.1.1",
+    "pg": "^8.13.1"
+  }
+}

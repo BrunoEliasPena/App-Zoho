@@ -1,0 +1,82 @@
+{
+  "course": {
+    "slug": "zenatta-dev",
+    "title": "Zenatta Development Course",
+    "description": "Curso de desenvolvimento Zoho: Deluge, CRM, Creator e automações.",
+    "language": "pt-BR"
+  },
+  "modules": [
+    {
+      "slug": "modulo-1",
+      "title": "Módulo 1 — Fundamentos de Deluge",
+      "position": 1,
+      "summary": "Introdução à linguagem Deluge: sintaxe, variáveis, coleções e funções.",
+      "classes": [
+        {
+          "slug": "aula-1",
+          "title": "Aula 1 — Variáveis e tipos",
+          "position": 1,
+          "video_ref": "vimeo:1001",
+          "summary": "Como declarar variáveis em Deluge e os tipos básicos (text, int, decimal, boolean, date).",
+          "transcript": "Nesta aula vamos aprender os fundamentos de variáveis em Deluge. Em Deluge, uma variável é declarada simplesmente atribuindo um valor a um nome, por exemplo: nome = \"João\";. Os tipos básicos incluem text para textos, int para números inteiros, decimal para números com casas decimais, boolean para verdadeiro ou falso, e date para datas. Diferente de outras linguagens, o Deluge infere o tipo automaticamente a partir do valor atribuído. Para concatenar textos usamos o operador +. Para converter tipos, usamos funções como toString(), toLong() e toDecimal(). É importante lembrar que toda instrução em Deluge termina com ponto e vírgula.",
+          "exercises": [
+            {
+              "slug": "ex-1-1",
+              "title": "Saudação personalizada",
+              "prompt": "Crie uma variável de texto com o seu nome e uma variável com a sua idade (int). Em seguida, monte uma mensagem no formato: 'Olá, meu nome é <nome> e tenho <idade> anos.' usando concatenação.",
+              "solution": "nome = \"Maria\";\nidade = 30;\nmensagem = \"Olá, meu nome é \" + nome + \" e tenho \" + idade + \" anos.\";\ninfo mensagem;"
+            }
+          ]
+        },
+        {
+          "slug": "aula-2",
+          "title": "Aula 2 — Coleções (List e Map)",
+          "position": 2,
+          "video_ref": "vimeo:1002",
+          "summary": "Trabalhando com listas e mapas em Deluge para armazenar conjuntos de dados.",
+          "transcript": "As coleções em Deluge são fundamentais para manipular conjuntos de dados. Uma List é uma coleção ordenada de valores, criada com listas = List(); e populada com listas.add(valor);. Um Map é uma coleção de pares chave-valor, criada com mapa = Map(); e populada com mapa.put(\"chave\", valor);. Para iterar sobre uma lista usamos o laço for each item in lista. Podemos acessar elementos de um mapa com mapa.get(\"chave\"). Listas e mapas podem ser aninhados, permitindo estruturas de dados complexas equivalentes a JSON.",
+          "exercises": [
+            {
+              "slug": "ex-1-2",
+              "title": "Lista de produtos",
+              "prompt": "Crie uma List com três nomes de produtos e percorra a lista usando 'for each', exibindo cada produto com a função info.",
+              "solution": "produtos = List();\nprodutos.add(\"Caneta\");\nprodutos.add(\"Caderno\");\nprodutos.add(\"Borracha\");\nfor each produto in produtos\n{\n  info produto;\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "modulo-2",
+      "title": "Módulo 2 — Automação no Zoho CRM",
+      "position": 2,
+      "summary": "Automatizando processos no Zoho CRM com funções Deluge e workflows.",
+      "classes": [
+        {
+          "slug": "aula-3",
+          "title": "Aula 3 — Buscando registros com COQL",
+          "position": 1,
+          "video_ref": "vimeo:2001",
+          "summary": "Como consultar registros do CRM usando COQL dentro de funções Deluge.",
+          "transcript": "COQL (CRM Object Query Language) permite consultar registros do Zoho CRM com uma sintaxe semelhante a SQL. Dentro de uma função Deluge, usamos zoho.crm.coql(query) onde query é um Map contendo a chave select_query. Por exemplo: query = Map(); query.put(\"select_query\", \"select Last_Name, Email from Contacts where Email is not null limit 100\"); resposta = zoho.crm.coql(query); A resposta contém uma lista de registros que podemos percorrer. COQL é mais eficiente do que buscar todos os registros e filtrar manualmente, pois o filtro acontece no servidor. Atenção aos limites: o COQL retorna no máximo 200 registros por chamada e exige paginação para conjuntos maiores.",
+          "exercises": [
+            {
+              "slug": "ex-2-1",
+              "title": "Contatos sem telefone",
+              "prompt": "Escreva uma consulta COQL que retorne o Last_Name e o Email de todos os Contatos cujo campo Phone esteja vazio (is null), limitando a 50 resultados. Em seguida, percorra os resultados e exiba o Email de cada contato.",
+              "solution": "query = Map();\nquery.put(\"select_query\", \"select Last_Name, Email from Contacts where Phone is null limit 50\");\nresposta = zoho.crm.coql(query);\nfor each registro in resposta.get(\"data\")\n{\n  info registro.get(\"Email\");\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "docs": [
+    {
+      "sourceType": "zobot",
+      "title": "Boas práticas de tratamento de erros em Deluge",
+      "moduleSlug": "modulo-1",
+      "content": "Ao escrever funções Deluge, envolva chamadas a APIs externas e operações que podem falhar em blocos try/catch. A sintaxe é: try { ... } catch (e) { info e; }. Sempre registre o erro com info ou em um campo de log para facilitar a depuração. Valide entradas antes de usá-las: verifique se um Map contém uma chave com mapa.containKey(\"chave\") antes de chamar get. Para evitar exceções de null, use isNull(valor) antes de manipular valores que podem não existir."
+    }
+  ]
+}

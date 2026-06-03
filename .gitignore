@@ -19,6 +19,12 @@
 .env.test.local
 .env.production.local
 
+# learning agent (monorepo) — secrets, deps, builds
+agent/**/.env
+agent/**/node_modules
+agent/**/build
+data/raw/
+
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
